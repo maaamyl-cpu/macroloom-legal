@@ -26,7 +26,7 @@
   <main id="main" class="wrap">
     <article>
       <h1>MacroLoom Privacy Policy</h1>
-      <p class="meta">Last updated 15 November 2026 · Applies to the MacroLoom app for Android (<code>com.macroloom.app</code>) and iOS (<code>com.macroloom.app</code>), version 1.0.0 and later.</p>
+      <p class="meta">Last updated 16 November 2026 · Applies to the MacroLoom app for Android (<code>com.macroloom.app</code>) and iOS (<code>com.macroloom.app</code>), version 1.0.0 and later.</p>
 
       <p>MacroLoom is a macro and weight tracking app. You log what you eat, set daily macro targets and record your weight. This policy explains what data the app handles, where it is stored, which service providers are involved, how long data is kept and how you can delete it. It is written to match what the app actually does; if we change what the app does, we update this page and its date.</p>
 
@@ -59,7 +59,7 @@
 
       <h2 id="summary">2. Summary</h2>
       <ul>
-        <li>You need an account to use MacroLoom. You sign in with Google or Apple (these are the only sign-in methods the app offers); the app never sees or stores a password.</li>
+        <li>You need an account to use MacroLoom. You sign in with Google or Apple; the app never sees or stores a password for these. The sign-in screen also has an e-mail and password option, but it only works for accounts that MacroLoom support has created by hand (for example an app-store review account). There is no public e-mail registration.</li>
         <li>Everything you track (foods, meals, macro targets, weight) is stored in a local database on your device and synced to your account on our server so that it survives reinstalling and can move to a new phone.</li>
         <li>Paid access is handled by Google Play or the App Store, with RevenueCat checking your purchase. We never receive card or bank details.</li>
         <li>There is no advertising, no analytics or tracking SDK, no crash-reporting SDK and no selling or sharing of data for marketing.</li>
@@ -72,7 +72,7 @@
       <table>
         <thead><tr><th>Category</th><th>Data</th><th>Source</th></tr></thead>
         <tbody>
-          <tr><td>Account</td><td>E-mail address; a random account identifier (UUID) created by our authentication service; the identifier of your Google or Apple identity; your name and a profile-picture link if your Google account provides them (Apple provides your name only on the first sign-in and only if you choose to share it; Apple may give us a private relay e-mail address instead of your real one); sign-in and token-refresh timestamps.</td><td>Google / Apple sign-in, via Supabase Auth</td></tr>
+          <tr><td>Account</td><td>E-mail address; a random account identifier (UUID) created by our authentication service; the identifier of your Google or Apple identity; your name and a profile-picture link if your Google account provides them (Apple provides your name only on the first sign-in and only if you choose to share it; Apple may give us a private relay e-mail address instead of your real one); sign-in and token-refresh timestamps. For an e-mail account created by support: the e-mail address and a salted password hash held by our authentication service (never the password itself).</td><td>Google / Apple sign-in, via Supabase Auth; support-created e-mail accounts</td></tr>
           <tr><td>Food library</td><td>Food names you enter, whether they are per 100 g or per serving, and their protein, carbohydrate and fat values.</td><td>You</td></tr>
           <tr><td>Food log</td><td>Each logged entry: the food name as logged, quantity, macro values, timestamp, and whether it was a quick add.</td><td>You</td></tr>
           <tr><td>Tracking periods</td><td>Start and end times of each tracking period and the macro targets in force during it.</td><td>You / the app</td></tr>
@@ -136,7 +136,7 @@
         <li>No third-party analytics, tracking or crash-reporting SDKs. (Google Play and Apple may still show us anonymous crash and install statistics from their own platforms.)</li>
         <li>No location data, contacts, photos, microphone or camera access.</li>
         <li>No push notifications and no push tokens; reminders are scheduled on your device only.</li>
-        <li>No passwords, and no e-mail or magic-link sign-in: the app offers Sign in with Google and Sign in with Apple only.</li>
+        <li>No public e-mail registration, no password reset and no magic-link sign-in: new accounts are created with Google or Apple. The only e-mail and password accounts are ones MacroLoom support creates by hand, and their passwords are stored by our authentication service as salted hashes.</li>
         <li>No sale or sharing of personal data for marketing, and no marketing e-mails.</li>
       </ul>
 
@@ -169,6 +169,7 @@
         <li>Database row-level security limits every read to the signed-in user's own rows; all writes go through server functions that verify the caller's identity on the server before touching any data, and that refuse writes from a device that is not the account's active device.</li>
         <li>No administrative or secret keys are shipped in the app. Server-side secrets (for the database, RevenueCat and Apple) exist only in server configuration.</li>
         <li>Account deletion can only be requested for the account that owns the current session, and only after that session has been verified with the authentication server.</li>
+        <li>Password sign-in (support-created accounts only) is verified by the authentication server, which rate-limits attempts; the app never stores the password, and a failed attempt does not reveal whether the e-mail address exists.</li>
         <li>On your device, the sign-in session is encrypted with a key held in the system secure store, and the offline-access record is bound to that device.</li>
         <li>Diagnostic logging in the app is limited to fixed status messages; it never writes tokens, e-mail addresses, identifiers or tracking data.</li>
       </ul>
