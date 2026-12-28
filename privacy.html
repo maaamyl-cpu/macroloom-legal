@@ -27,7 +27,7 @@
   <main id="main" class="wrap">
     <article>
       <h1>MacroLoom Privacy Policy</h1>
-      <p class="meta">Last updated 25 November 2026 · Applies to the MacroLoom app for Android (<code>com.macroloom.app</code>) and iOS (<code>com.macroloom.app</code>), version 1.0.0 and later.</p>
+      <p class="meta">Last updated 28 December 2026 · Applies to the MacroLoom app for Android (<code>com.macroloom.app</code>) and iOS (<code>com.macroloom.app</code>), version 1.0.0 and later.</p>
 
       <p>MacroLoom is a macro and weight tracking app. You log what you eat, set daily macro targets and record your weight. This policy explains what data the app handles, where it is stored, which service providers are involved, how long data is kept and how you can delete it. It is written to match what the app actually does; if we change what the app does, we update this page and its date.</p>
 
@@ -94,6 +94,7 @@
       <h2 id="local">4. Data stored on your device</h2>
       <p>The app keeps a local SQLite database on your device with your food library, log, periods, weight history, settings, reminder and theme preferences, a queue of changes waiting to sync, the sync status described above and, during an account deletion, a progress marker. This database belongs to the app's private storage; other apps cannot read it.</p>
       <p>Your sign-in session is stored encrypted: the session itself is encrypted with a key that is kept in the device's secure key store (Android Keystore / iOS Keychain). A small "offline access" record that lets the app keep working for a while without a network connection is kept in the same secure store and is tied to this device only.</p>
+      <p>Signing out (Settings → Account → Sign Out) removes the sign-in session and the "offline access" record from the device and pauses the weigh-in reminder. Your tracking data stays in the local database on that device, but the app does not show it while nobody is signed in; it is there again when you sign in to the same account. If a different account signs in on the device, the app first deletes the previous account's data from the device. It does not do this while some of that account's changes have not synced yet.</p>
       <p>Uninstalling the app removes all of this from the device. It does not delete your account (see <a href="delete-account.html">Delete Your Account</a>).</p>
 
       <h2 id="cloud">5. Data stored in your account (cloud sync)</h2>
@@ -148,7 +149,7 @@
         <li><strong>Notifications</strong> (Android 13+) — asked only when you turn the weigh-in reminder on. <strong>Boot completed, vibrate, wake lock</strong> — so a scheduled reminder survives a restart and can alert you.</li>
         <li><strong>Google Play Billing</strong> — in-app purchases.</li>
         <li><strong>Biometric / fingerprint</strong> — declared by the secure-storage library; MacroLoom does not ask for a fingerprint or face unlock.</li>
-        <li><strong>Read / write external storage</strong> (Android 12 and earlier only) — declared by a library; MacroLoom does not read or write your files.</li>
+        <li><strong>Read / write external storage</strong> (Android 12 and earlier only) — declared by a library in our test builds 1–4 and removed from build 5 onwards; MacroLoom does not read or write your files.</li>
         <li><strong>Launcher badge permissions</strong> for various phone brands — declared by the notification library so an app badge count can be shown.</li>
       </ul>
 
