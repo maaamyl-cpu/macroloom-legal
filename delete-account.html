@@ -58,7 +58,7 @@
       <h2 id="what-is-deleted">What is deleted</h2>
       <ul>
         <li>Your account record (e-mail address, sign-in provider identifiers, any name or profile picture reference supplied by Google or Apple, and for a support-created account its password hash).</li>
-        <li>Everything synced to your account: your food library, tracking periods and food entries, weight history, macro targets and reset settings, device-sync status, trial and access status, your health-data consent record, and the import ledger if you migrated data from the old MacroTracker app.</li>
+        <li>Everything synced to your account: your food library, tracking periods and food entries, weight history, macro targets and reset settings, device-sync status, trial and access status, your health-data consent record (from build 6 on), and the import ledger if you migrated data from the old MacroTracker app.</li>
         <li>Your customer record at RevenueCat, the subscription service that checks purchases for us. For in-app deletions this happens automatically through RevenueCat's API and can take a short while to be confirmed; for e-mail requests we delete it manually as part of handling your request.</li>
         <li>On the device where you deleted the account from inside the app: the local database, reminder schedule and sign-in session for that account.</li>
       </ul>
@@ -73,7 +73,7 @@
       </ul>
 
       <h2 id="only-tracking">Deleting only your tracking data and keeping the account</h2>
-      <p>From build 6 on, you can delete your food log, saved foods, tracking periods, targets and weight history without deleting your account or a purchase. Open <strong>Settings → Account → Health data → Withdraw Consent</strong>, and confirm with <strong>Withdraw and Delete</strong>. You can save a copy first with <strong>Export First</strong>. The data is deleted from your device at once, and from our server as soon as your choice reaches it. The app tells you when that has happened. Your other devices delete their copy when MacroLoom is next opened there (see <a href="privacy.html#retention">Section 10 of the Privacy Policy</a>).</p>
+      <p>If your app is an earlier build than 6, it does not have this choice yet: send the e-mail described below instead. From build 6 on, you can delete your food log, saved foods, tracking periods, targets and weight history without deleting your account or a purchase. Open <strong>Settings → Account → Health data → Withdraw Consent</strong>, and confirm with <strong>Withdraw and Delete</strong>. You can save a copy first with <strong>Export First</strong>. The data is deleted from your device at once, and from our server as soon as your choice reaches it. The app tells you when that has happened. Your other devices delete their copy when MacroLoom is next opened there (see <a href="privacy.html#retention">Section 10 of the Privacy Policy</a>).</p>
       <p>If you withdrew without a connection and the app never got online again, or you uninstalled it first, our server has not received your choice and still has the data. Do one of these:</p>
       <ul>
         <li>withdraw on another device where you use the same account;</li>
@@ -82,7 +82,7 @@
       </ul>
 
       <h2 id="only-local">Deleting only the data on one device</h2>
-      <p>Uninstalling MacroLoom removes its local database, reminder schedule and stored sign-in from that device. Signing out does not: your data stays on the device, hidden, until you sign in to the same account again. Your account and its synced data remain until you delete the account as described above.</p>
+      <p>Uninstalling MacroLoom removes its local database, reminder schedule and stored sign-in from that device. Signing out in the app (from build 5 on) does not: your data stays on the device, hidden, until you sign in to the same account again. Your account and its synced data remain until you delete the account as described above.</p>
 
       <h2 id="questions">Questions</h2>
       <p>E-mail <a href="mailto:macroloom.app@gmail.com">macroloom.app@gmail.com</a>. The <a href="privacy.html">Privacy Policy</a> describes everything MacroLoom stores and your rights in detail.</p>
