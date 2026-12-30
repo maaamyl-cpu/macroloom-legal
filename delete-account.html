@@ -27,7 +27,7 @@
   <main id="main" class="wrap">
     <article>
       <h1>Delete your MacroLoom account</h1>
-      <p class="meta">Applies to the MacroLoom app (Android package <code>com.macroloom.app</code>). Last updated 29 December 2026.</p>
+      <p class="meta">Applies to the MacroLoom app (Android package <code>com.macroloom.app</code>). Last updated 30 December 2026.</p>
 
       <p>You can permanently delete your MacroLoom account and all of the data it holds at any time. There are two ways: from inside the app, which is immediate, or by e-mail if you no longer have the app installed.</p>
       <p class="note"><strong>Before you delete:</strong> deleting your account does not cancel a Google Play or App Store subscription. If you have an active subscription, cancel it first in Google Play (Payments &amp; subscriptions → Subscriptions) or in your Apple ID settings; otherwise the store keeps billing you for an account that no longer exists.</p>
@@ -58,9 +58,9 @@
       <h2 id="what-is-deleted">What is deleted</h2>
       <ul>
         <li>Your account record (e-mail address, sign-in provider identifiers, any name or profile picture reference supplied by Google or Apple, and for a support-created account its password hash).</li>
-        <li>Everything synced to your account: your food library, tracking periods and food entries, weight history, macro targets and reset settings, device-sync status, trial and access status, your health-data consent record (from build 6 on), and the import ledger if you migrated data from the old MacroTracker app.</li>
+        <li>Everything our server holds for your account: the cloud copy of your food library, tracking periods and food entries, weight history, macro targets and reset settings (if you use Cloud Sync or have an earlier build than 8), Cloud Sync status, trial and access status, your health-data consent record, and the import ledger if you migrated data from the old MacroTracker app.</li>
         <li>Your customer record at RevenueCat, the subscription service that checks purchases for us. For in-app deletions this happens automatically through RevenueCat's API and can take a short while to be confirmed; for e-mail requests we delete it manually as part of handling your request.</li>
-        <li>On the device where you deleted the account from inside the app: the local database, reminder schedule and sign-in session for that account.</li>
+        <li>On the device where you deleted the account from inside the app: the account's data in the local database, including kept copies of replaced data, the reminder schedule and the sign-in session for that account.</li>
       </ul>
 
       <h2 id="what-is-kept">What is kept, and why</h2>
@@ -68,21 +68,24 @@
         <li><strong>A deletion record without personal data (in-app deletions).</strong> After an in-app deletion we keep, indefinitely, only the account's random internal identifier (a UUID), the deletion time and the cleanup status. It is used to make sure the RevenueCat customer record is really gone and never comes back, and it cannot be linked to you without the deleted account data. Deletions we carry out manually after an e-mail request do not create this record.</li>
         <li><strong>Your e-mail request (e-mail deletions).</strong> We keep the e-mail exchange as long as needed to show that we handled your request.</li>
         <li><strong>Your Google Play or App Store subscription is not cancelled.</strong> Stores own billing. If you have an active subscription, cancel it yourself in Google Play (Payments &amp; subscriptions → Subscriptions) or in your Apple ID settings. Deleting the account does not refund or stop store billing.</li>
-        <li><strong>Backups and logs.</strong> Our current hosting plan keeps no automated database backups. Before a change to the database we may make one encrypted copy by hand, to undo the change if it fails; it is deleted as soon as we have checked that the change works, and a deletion made in the meantime would be repeated if the copy were ever restored. The hosting provider's platform logs expire after one day (see the <a href="privacy.html#retention">retention section of the Privacy Policy</a>). If Android's own backup is on, your Google account may still hold a small settings copy; you control that backup in your phone's settings (see <a href="privacy.html#local">Section 4 of the Privacy Policy</a>).</li>
-        <li><strong>Other devices</strong> you used with the account still hold a local copy of the data until the app is uninstalled, the device is reset from inside the app or a different account signs in there. The next time such a device goes online, it can no longer sign in as the deleted account.</li>
+        <li><strong>Files you saved yourself.</strong> Backup files and exported files are where you put them. We do not have them and cannot delete them.</li>
+        <li><strong>Backups and logs.</strong> Our current hosting plan keeps no automated database backups. Before a change to the database we may make one encrypted copy by hand, to undo the change if it fails; it is deleted as soon as we have checked that the change works, and a deletion made in the meantime would be repeated if the copy were ever restored. The hosting provider's platform logs expire after one day (see the <a href="privacy.html#retention">retention section of the Privacy Policy</a>). If you used an earlier build than 8 and Android's own backup is on, your Google account may still hold a small settings copy; you control that backup in your phone's settings (see <a href="privacy.html#earlier">Section 17 of the Privacy Policy</a>).</li>
+        <li><strong>Other devices</strong> you used with the account still hold a local copy of the data until the app is uninstalled or the device is reset from inside the app. The next time such a device goes online, it can no longer sign in as the deleted account.</li>
       </ul>
 
-      <h2 id="only-tracking">Deleting only your tracking data and keeping the account</h2>
-      <p>If your app is an earlier build than 6, it does not have this choice yet: send the e-mail described below instead. From build 6 on, you can delete your food log, saved foods, tracking periods, targets and weight history without deleting your account or a purchase. Open <strong>Settings → Account → Health data → Withdraw Consent</strong>, and confirm with <strong>Withdraw and Delete</strong>. You can save a copy first with <strong>Export First</strong>. The data is deleted from your device at once, and from our server as soon as your choice reaches it. The app tells you when that has happened. Your other devices delete their copy when MacroLoom is next opened there (see <a href="privacy.html#retention">Section 10 of the Privacy Policy</a>).</p>
-      <p>If you withdrew without a connection and the app never got online again, or you uninstalled it first, our server has not received your choice and still has the data. Do one of these:</p>
+      <h2 id="only-tracking">Deleting only the cloud copy or your tracking data, and keeping the account</h2>
+      <p><strong>Build 8 or later</strong> (Settings has a <em>Data</em> tab). If you use Cloud Sync, open <strong>Settings → Data → Stop and Delete Cloud Data</strong> and confirm with <strong>Delete Cloud Data</strong>. If Cloud Sync is already off but a copy is still on our server, the button is <strong>Delete Cloud Copy</strong>. Your food log, saved foods, tracking periods, targets and weight history are deleted from our server as soon as your choice reaches it, and the app tells you when that has happened. They stay on your phone. If you do not use Cloud Sync, our server has none of this data. To remove it from the phone, delete the entries in the app or uninstall it.</p>
+      <p><strong>Build 6 or 7.</strong> Open <strong>Settings → Account → Health data → Withdraw Consent</strong>, and confirm with <strong>Withdraw and Delete</strong>. You can save a copy first with <strong>Export First</strong>. The data is deleted from your device at once, and from our server as soon as your choice reaches it. Your other devices with these builds delete their copy when MacroLoom is next opened there (see <a href="privacy.html#earlier">Section 17 of the Privacy Policy</a>).</p>
+      <p><strong>An earlier build than 6</strong> does not have this choice: update the app, or send the e-mail described below.</p>
+      <p>If you chose this without a connection and the app never got online again, or you uninstalled it first, our server has not received your choice and still has the data. Do one of these:</p>
       <ul>
-        <li>withdraw on another device where you use the same account;</li>
-        <li>install MacroLoom again, sign in while online, and withdraw there;</li>
+        <li>delete the cloud copy on another device where you use the same account;</li>
+        <li>install MacroLoom again, sign in while online, and delete it there. If the app asks where your data should be, choose <em>This Phone Only</em> and then <em>Delete Cloud Copy</em> in Settings → Data;</li>
         <li>send an e-mail to <a href="mailto:macroloom.app@gmail.com?subject=Delete%20my%20tracking%20data">macroloom.app@gmail.com</a> with the subject <strong>“Delete my tracking data”</strong> from the address you use to sign in. We handle it in the same way and within the same time as a request in Option 2, and reply when the data has been deleted.</li>
       </ul>
 
       <h2 id="only-local">Deleting only the data on one device</h2>
-      <p>Uninstalling MacroLoom removes its local database, reminder schedule and stored sign-in from that device. Signing out in the app (from build 5 on) does not: your data stays on the device, hidden, until you sign in to the same account again. Your account and its synced data remain until you delete the account as described above.</p>
+      <p>Uninstalling MacroLoom removes its local database, reminder schedule and stored sign-in from that device. <strong>If you do not use Cloud Sync, this deletes your data for good</strong>, unless you have saved a backup file. Signing out in the app does not delete it: your data stays on the device, hidden, until you sign in to the same account again. Your account and a cloud copy remain until you delete them as described above.</p>
 
       <h2 id="questions">Questions</h2>
       <p>E-mail <a href="mailto:macroloom.app@gmail.com">macroloom.app@gmail.com</a>. The <a href="privacy.html">Privacy Policy</a> describes everything MacroLoom stores and your rights in detail.</p>
